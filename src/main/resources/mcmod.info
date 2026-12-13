@@ -1,0 +1,15 @@
+[
+{
+  "modid": "smoothcombat",
+  "name": "SmoothCombat",
+  "description": "Suaviza visualmente as animacoes de ataque no PvP sem alterar nenhuma mecanica de combate. Exclusivamente client-side.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "authorList": ["SmoothCombat"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]

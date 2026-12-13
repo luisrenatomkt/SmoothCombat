@@ -1,0 +1,13 @@
+smoothcombat.config.title=SmoothCombat
+smoothcombat.config.enabled=Smooth Combat
+smoothcombat.config.enabled.tooltip=ON/OFF. Desligado = animacao de ataque 100% vanilla.
+smoothcombat.config.smoothness=Suavidade
+smoothcombat.config.smoothness.tooltip=Intensidade da suavizacao (0.0 = vanilla, 1.0 = maximo seguro).
+smoothcombat.config.curve=Curva
+smoothcombat.config.curve.tooltip=SOFT_LANDING (padrao, sem atraso no inicio do golpe) ou SMOOTHSTEP (ease-in-out, atrasa levemente o inicio).
+smoothcombat.config.firstPerson=Primeira pessoa
+smoothcombat.config.firstPerson.tooltip=Suaviza o golpe da espada em primeira pessoa.
+smoothcombat.config.thirdPerson=Terceira pessoa / outros jogadores
+smoothcombat.config.thirdPerson.tooltip=Suaviza o golpe nos modelos de jogadores (terceira pessoa e outros jogadores).
+key.smoothcombat.toggle=Ligar/desligar Smooth Combat
+key.categories.smoothcombat=SmoothCombat
