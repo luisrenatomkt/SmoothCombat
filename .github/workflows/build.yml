@@ -1,0 +1,50 @@
+name: Build SmoothCombat
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar mod (Forge 1.8.9 / Java 8)
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Cache do Gradle e do ForgeGradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-fg21-${{ runner.os }}-${{ hashFiles('build.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-fg21-${{ runner.os }}-
+
+      - name: Permissao de execucao do Gradle Wrapper
+        run: chmod +x ./gradlew
+
+      - name: Preparar workspace do ForgeGradle 2.1 (CI)
+        run: ./gradlew setupCIWorkspace --stacktrace --no-daemon
+
+      - name: Compilar (./gradlew build)
+        run: ./gradlew build --stacktrace --no-daemon
+
+      - name: Listar arquivos gerados
+        run: ls -la build/libs
+
+      - name: Salvar JAR como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmoothCombat-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
